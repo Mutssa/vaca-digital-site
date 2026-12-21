@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger do Píer · Hamburgueria artesanal em Praia Grande</title>
+<meta name="description" content="Burger do Píer: Burger de verdade, pão brioche e entrega quentinha na sua casa. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--c1:#9c5a6e;--c2:#f3d3db;--ink:#2a1a20;--bg:#fbf8f4;--card:#fff;--mut:#6f6468;--line:#ece4e0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:92px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.5px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  .preview{background:#0f2a1f;color:#d4f25c;text-align:center;font-size:13px;padding:8px 12px}
+  .preview a{color:#fff}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{font-family:Fraunces,serif;font-style:italic;font-size:22px;font-weight:500}
+  .top a.mini{font-size:14px;font-weight:700;color:var(--c1);text-decoration:none}
+  .hero{position:relative;border-radius:28px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;color:#fff;
+        background:radial-gradient(120% 90% at 85% 10%,var(--c2) 0,transparent 55%),linear-gradient(150deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000))}
+  .hero.has-foto{background:#222}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62))}
+  .hero .pat{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:18px 18px}
+  .hero .in{position:relative;z-index:1;padding:34px}
+  .hero .seg{font-size:13px;text-transform:uppercase;letter-spacing:2px;opacity:.9}
+  .hero h1{font-size:clamp(38px,8vw,68px);line-height:1;margin:10px 0 12px;font-style:italic;font-weight:500}
+  .hero p{font-size:18px;max-width:520px;opacity:.95}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .btn.light{background:#fff;color:var(--ink)}
+  .hero .btn{margin-top:20px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--mut)}
+  .chip b{color:var(--ink)}
+  section{padding:46px 0 10px}
+  h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:6px}
+  .sub{color:var(--mut);margin-bottom:22px}
+  .step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c1);color:#fff;font-size:14px;font-weight:700;margin-right:8px;vertical-align:3px;font-family:"DM Sans",sans-serif}
+  .item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .item:has(input:checked){border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 18%,transparent)}
+  .item input{width:22px;height:22px;accent-color:var(--c1);margin-top:2px;flex:none}
+  .item .t{font-weight:700}
+  .item .d{color:var(--mut);font-size:14px}
+  .item .p{margin-left:auto;font-weight:700;white-space:nowrap}
+  .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form .full{grid-column:1/-1}
+  .form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .form label small{font-weight:400;color:var(--mut)}
+  .form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--ink)}
+  .form textarea{min-height:80px;resize:vertical}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--c1);outline-offset:1px}
+  .resumo{background:#e7f8e9;border:1px solid #c6ecca;border-radius:18px;padding:18px;margin-top:16px;white-space:pre-wrap;font-size:15px}
+  .resumo b{display:block;font-family:"DM Sans",sans-serif;margin-bottom:6px;color:#16692b}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gal div{aspect-ratio:1;border-radius:16px;background:linear-gradient(135deg,var(--c2),var(--c1));position:relative;overflow:hidden}
+  .gal div:nth-child(2){background:linear-gradient(200deg,var(--c1),var(--c2))}
+  .gal div:after{content:"Suas fotos aqui";position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:#fff;opacity:.85}
+  .gal img{width:100%;height:100%;object-fit:cover}
+  .gal div.f:after{display:none}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .box b{display:block;margin-bottom:4px}
+  .box a{color:var(--c1)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:8px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--mut);margin-top:8px}
+  iframe{width:100%;height:260px;border:0;border-radius:16px;margin-top:12px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:center;z-index:5}
+  .bar .cnt{color:var(--mut);font-size:14px}
+  .bar .btn{margin:0}
+  .warn{color:#b3261e;font-size:14px;margin-top:10px;display:none}
+  footer{color:var(--mut);font-size:13px;text-align:center;padding:34px 0 10px}
+  footer a{color:var(--mut)}
+  .sim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+  .sim.on{display:flex}
+  .sim .in{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+  .sim .wa{background:#efeae2;border-radius:16px;padding:14px;margin:12px 0}
+  .sim .msg{background:#d9fdd3;border-radius:12px 12px 4px 12px;padding:10px 12px;white-space:pre-wrap;font-size:14px;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .sim .row{display:flex;gap:10px;flex-wrap:wrap}
+  .sim .x{background:#eee;color:#333}
+  @media (max-width:640px){.form,.info{grid-template-columns:1fr}.hero .in{padding:24px}.hero{min-height:380px}}
+</style>
+</head>
+<body>
+<div class="preview" id="preview">Prévia feita pela <a href="https://vaca.digital" target="_blank" rel="noopener">vaca.digital</a> · ainda não publicada</div>
+
+<div class="wrap">
+  <div class="top"><span class="brand" id="brand"></span><a class="mini" href="#pedido">Fazer pedido ↓</a></div>
+  <div class="hero" id="hero">
+    <div class="pat"></div>
+    <div class="in">
+      <div class="seg" id="seg"></div>
+      <h1 id="nome"></h1>
+      <p id="slogan"></p>
+      <a class="btn light" href="#pedido">Montar meu pedido</a>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main class="wrap">
+  <section id="pedido">
+    <h2><span class="step">1</span><span id="tituloItens"></span></h2>
+    <p class="sub">Marque tudo o que você quer.</p>
+    <div id="itens"></div>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span><span id="tituloCampos">Detalhes</span></h2>
+    <p class="sub">Assim o atendimento já começa com tudo certo.</p>
+    <form class="form" id="campos" onsubmit="return false"></form>
+    <div class="resumo" id="resumo"><b>Seu pedido</b><span id="resumoTxt"></span></div>
+    <p class="warn" id="warn">Preencha os campos obrigatórios (*) para enviar.</p>
+  </section>
+
+  <section id="galSec">
+    <h2>Nosso trabalho</h2>
+    <p class="sub" id="galSub"></p>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section id="faqSec">
+    <h2>Dúvidas</h2>
+    <p class="sub"></p>
+    <div id="faq"></div>
+  </section>
+
+  <section>
+    <h2>Onde estamos</h2>
+    <p class="sub" id="regiao"></p>
+    <div class="info">
+      <div class="box"><b>Endereço</b><span id="end"></span></div>
+      <div class="box"><b>Horário</b><span id="hor"></span></div>
+    </div>
+    <div class="box" style="margin-top:12px" id="redesBox" hidden><b>Redes sociais</b><span id="redes"></span></div>
+    <iframe id="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa"></iframe>
+  </section>
+</main>
+
+<footer>© <span id="ano"></span> <span id="nomeRod"></span> · Site feito pela <a href="https://vaca.digital" target="_blank" rel="noopener">vaca.digital</a></footer>
+
+<div class="bar">
+  <span class="cnt" id="cnt">Nenhum item marcado</span>
+  <a class="btn" id="enviar" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+</div>
+
+<div class="sim" id="sim"><div class="in">
+  <h3>Assim o pedido chega no WhatsApp</h3>
+  <div class="wa"><div class="msg" id="simMsg"></div></div>
+  <p class="sub" style="margin:0 0 14px" id="simTxt">Gostou? A vaca.digital coloca este site no ar com o seu domínio.</p>
+  <div class="row"><a class="btn" id="simQuero" target="_blank" rel="noopener">Quero este site</a><button class="btn x" id="simFechar" type="button">Voltar</button></div>
+</div></div>
+
+<script>
+const C = {"whatsapp": "5513900000000", "vacaWhatsapp": "5513900000000", "demo": true, "previa": false, "cidade": "Praia Grande", "nome": "Burger do Píer", "segmento": "Hamburgueria artesanal", "slogan": "Burger de verdade, pão brioche e entrega quentinha na sua casa.", "endereco": "Av. Castelo Branco, 3000 - Ocian, Praia Grande - SP", "horario": "Ter a dom, 18h às 23h30", "regiao": "Entregamos em Praia Grande do Boqueirão ao Ocian.", "cor1": "#b3261e", "cor2": "#ffb35c", "tituloItens": "Cardápio", "tituloCampos": "Entrega e pagamento", "destaques": ["🍔 Blend de 160 g", "🛵 Entrega em 40 min", "💳 PIX, cartão ou dinheiro"], "itens": [{"nome": "Clássico", "desc": "Blend 160 g, queijo, alface, tomate e molho da casa", "preco": 32}, {"nome": "Bacon duplo", "desc": "2 blends, cheddar e bacon crocante", "preco": 44}, {"nome": "Smash da casa", "desc": "2 smash, queijo prato e cebola caramelizada", "preco": 36}, {"nome": "Veggie", "desc": "Burger de grão-de-bico", "preco": 34}, {"nome": "Batata rústica", "preco": 18}, {"nome": "Refrigerante lata", "preco": 7}], "campos": [{"id": "nome", "label": "Seu nome", "tipo": "text", "obrig": true}, {"id": "tipo", "label": "Entrega ou retirada?", "tipo": "select", "opcoes": ["Entrega", "Retirada"], "obrig": true}, {"id": "end", "label": "Endereço de entrega", "tipo": "text", "full": true, "placeholder": "Rua, número, bairro e referência"}, {"id": "pag", "label": "Forma de pagamento", "tipo": "select", "opcoes": ["PIX", "Cartão na entrega", "Dinheiro"], "obrig": true}, {"id": "troco", "label": "Troco para", "tipo": "text", "placeholder": "Só se for dinheiro"}, {"id": "obs", "label": "Observações", "tipo": "textarea", "placeholder": "Sem cebola, ponto da carne…"}], "faq": [{"p": "Qual a taxa de entrega?", "r": "Depende do bairro; confirmamos no WhatsApp junto com o pedido."}], "fraseFinal": "Pode confirmar o pedido e a taxa de entrega?"};
+const $ = id => document.getElementById(id);
+const r = document.documentElement.style;
+r.setProperty("--c1", C.cor1); r.setProperty("--c2", C.cor2);
+if (!C.previa) $("preview").remove();
+$("brand").textContent = C.nome; $("nomeRod").textContent = C.nome; $("ano").textContent = new Date().getFullYear();
+$("seg").textContent = C.segmento + (C.cidade ? " · " + C.cidade : "");
+$("nome").textContent = C.nome;
+$("slogan").textContent = C.slogan;
+if (C.foto) { const i = new Image(); i.src = C.foto; i.alt = C.nome; $("hero").prepend(i); $("hero").classList.add("has-foto"); }
+(C.destaques || []).forEach(d => { const s=document.createElement("span"); s.className="chip"; s.textContent=d; $("chips").append(s); });
+$("tituloItens").textContent = C.tituloItens || "Serviços";
+if (C.tituloCampos) $("tituloCampos").textContent = C.tituloCampos;
+$("end").textContent = C.endereco || "Seu endereço aparece aqui";
+$("hor").textContent = C.horario || "Seu horário aparece aqui";
+$("regiao").textContent = C.regiao || "";
+if (C.redes && C.redes.length) {
+  $("redesBox").hidden = false;
+  C.redes.forEach((x,i) => { const a=document.createElement("a"); a.href=x.url; a.target="_blank"; a.rel="noopener"; a.textContent=x.nome; $("redes").append(i? " · ":"", a); });
+}
+if (C.endereco) $("mapa").src = "https://www.google.com/maps?q=" + encodeURIComponent(C.endereco) + "&output=embed"; else $("mapa").remove();
+// galeria: fotos reais do cliente, ou espaços reservados na prévia
+const fotos = C.galeria || [];
+if (!fotos.length && !C.previa) $("galSec").remove();
+else {
+  $("galSub").textContent = fotos.length ? "" : "Na versão final, aqui entram as fotos do seu trabalho.";
+  (fotos.length ? fotos : [0,0,0]).forEach(f => { const d=document.createElement("div"); if (f) { d.className="f"; const i=new Image(); i.src=f; i.alt=""; d.append(i); } $("gal").append(d); });
+}
+if (C.faq && C.faq.length) C.faq.forEach(q => { const d=document.createElement("details"); d.innerHTML="<summary></summary><p></p>"; d.querySelector("summary").textContent=q.p; d.querySelector("p").textContent=q.r; $("faq").append(d); });
+else $("faqSec").remove();
+
+const fmt = v => v==null ? "" : (typeof v==="number" ? "R$ " + v.toFixed(2).replace(".",",") : v);
+C.itens.forEach((it,i) => {
+  const l = document.createElement("label"); l.className="item";
+  l.innerHTML = `<input type="checkbox" value="${i}"><div><div class="t"></div><div class="d"></div></div><div class="p"></div>`;
+  l.querySelector(".t").textContent = it.nome;
+  l.querySelector(".d").textContent = it.desc || "";
+  l.querySelector(".p").textContent = fmt(it.preco);
+  $("itens").append(l);
+});
+// campos do pedido (data, horário, detalhes do negócio)
+const campos = C.campos || [
+  {id:"nome",label:"Seu nome",tipo:"text",obrig:true},
+  {id:"data",label:"Data desejada",tipo:"date",obrig:true},
+  {id:"hora",label:"Horário preferido",tipo:"time"},
+  {id:"obs",label:"Observações",tipo:"textarea",full:true}
+];
+const hoje = new Date(); hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+campos.forEach(f => {
+  const w = document.createElement("div"); if (f.full || f.tipo==="textarea") w.className="full";
+  const lb = document.createElement("label"); lb.htmlFor = "f_"+f.id; lb.textContent = f.label + (f.obrig ? " *" : " ");
+  if (!f.obrig) { const s=document.createElement("small"); s.textContent="(opcional)"; lb.append(s); }
+  let el;
+  if (f.tipo === "select") { el = document.createElement("select"); el.add(new Option("Escolha…","")); f.opcoes.forEach(o => el.add(new Option(o,o))); }
+  else if (f.tipo === "textarea") el = document.createElement("textarea");
+  else { el = document.createElement("input"); el.type = f.tipo || "text"; if (f.tipo==="date") el.min = hoje.toISOString().slice(0,10); if (f.tipo==="number") { el.min = f.min ?? 0; el.max = f.max ?? 99; } }
+  el.id = "f_"+f.id; if (f.placeholder) el.placeholder = f.placeholder; if (f.obrig) el.required = true;
+  w.append(lb, el); $("campos").append(w);
+});
+const val = f => {
+  const v = $("f_"+f.id).value.trim(); if (!v) return "";
+  if (f.tipo==="date") { const [y,m,d] = v.split("-"); const dt = new Date(+y,+m-1,+d); return dt.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"}); }
+  return v;
+};
+function texto(){
+  const sel = [...document.querySelectorAll("#itens input:checked")].map(i => C.itens[+i.value]);
+  let t = "Olá! Vim pelo site do " + C.nome + ".";
+  if (sel.length) t += "\n\n*" + (C.tituloItens || "Serviços") + ":*\n" + sel.map(s => "• " + s.nome + (typeof s.preco==="number" ? " (" + fmt(s.preco) + ")" : "")).join("\n");
+  const det = campos.map(f => [f.label, val(f)]).filter(x => x[1]);
+  if (det.length) t += "\n\n*Detalhes:*\n" + det.map(([l,v]) => l + (/[?:]$/.test(l) ? " " : ": ") + v).join("\n");
+  t += "\n\n" + (C.fraseFinal || "Pode confirmar a disponibilidade?");
+  return [t, sel.length];
+}
+const wa = txt => "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(txt);
+function ok(){ return sel().length && campos.every(f => !f.obrig || $("f_"+f.id).value.trim()); }
+function sel(){ return [...document.querySelectorAll("#itens input:checked")]; }
+function update(){
+  const [t,n] = texto();
+  $("cnt").textContent = n ? n + (n>1?" itens marcados":" item marcado") : "Nenhum item marcado";
+  $("resumoTxt").textContent = t.replace(/\*/g,"");
+  $("enviar").href = wa(t); $("simMsg").textContent = t.replace(/\*/g,"");
+}
+document.addEventListener("input", update); document.addEventListener("change", update); update();
+$("enviar").addEventListener("click", e => {
+  if (!ok()) { e.preventDefault(); $("warn").style.display="block"; $("warn").textContent = sel().length ? "Preencha os campos obrigatórios (*) para enviar." : "Marque pelo menos um item para enviar.";
+    (sel().length ? $("campos") : $("itens")).scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  $("warn").style.display="none";
+  if (C.simular) { e.preventDefault(); $("sim").classList.add("on"); }
+});
+$("simFechar").onclick = () => $("sim").classList.remove("on");
+if (C.simular) {
+  $("preview").innerHTML = 'Esta é a sua prévia, feita na <a href="./">vaca.digital</a>. Teste como se fosse um cliente.';
+  $("enviar").textContent = "Simular pedido";
+  const quero = "Oi! Fiz a prévia do site do " + C.nome + " (" + C.segmento + (C.cidade ? ", " + C.cidade : "") + ") e quero colocar no ar.";
+  $("simQuero").href = "https://wa.me/" + C.vacaWhatsapp + "?text=" + encodeURIComponent(quero);
+} else if (C.demo) {
+  $("enviar").addEventListener("click", e => { if (ok()) { e.preventDefault(); $("sim").classList.add("on"); } });
+  $("simTxt").textContent = "Exemplo de demonstração com um negócio fictício. Quer um site assim para o seu negócio?";
+  $("simQuero").href = "https://wa.me/" + C.vacaWhatsapp + "?text=" + encodeURIComponent("Oi! Vi o exemplo de " + C.segmento.toLowerCase() + " no site da vaca.digital e quero um site assim.");
+}
+</script>
+</body>
+</html>

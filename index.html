@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vaca.digital · Seu site começa com um oi</title>
+<meta name="description" content="Sites para pequenos negócios em que o cliente escolhe o serviço, a data e o horário, e o pedido chega pronto no seu WhatsApp. Prévia grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#12291f;--green2:#1c3a2d;--lime:#c6f432;--cream:#f6f4ec;--paper:#fffdf7;--ink:#12291f;--mut:#5d6b62;--line:#e3e1d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}
+  a{color:inherit}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,244,236,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+  .logo i{font-style:normal;color:#6f8f2a}
+  nav{display:flex;align-items:center;gap:24px}
+  nav a{text-decoration:none;color:var(--mut);font-size:15px}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;font:inherit;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  nav a.btn{color:#fff}
+  .btn.lime{background:var(--lime);color:var(--green)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+  .btn.sm{padding:10px 18px;font-size:14px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 22px 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut)}
+  .kicker b{width:8px;height:8px;border-radius:50%;background:#6fbf2a;display:inline-block}
+  h1{font-size:clamp(44px,7.4vw,88px);line-height:.98;font-weight:500;margin:20px 0 22px}
+  h1 em{font-style:italic;font-weight:400;background:linear-gradient(transparent 62%,var(--lime) 62%,var(--lime) 92%,transparent 92%)}
+  .lead{font-size:19px;color:var(--mut);max-width:540px;margin-bottom:30px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .proof{display:flex;gap:22px;margin-top:30px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+  .proof span:before{content:"✓ ";color:#4f8f1a;font-weight:700}
+  .stage{position:relative;display:flex;justify-content:center}
+  .blob{position:absolute;inset:8% 4% 4% 10%;border-radius:40% 60% 55% 45%;background:radial-gradient(circle at 30% 30%,#e4f7a3,#c6f432 60%,#a9d81f)}
+  .phone{position:relative;width:300px;height:610px;border-radius:46px;background:#0d0d0d;padding:12px;box-shadow:0 40px 80px -20px rgba(18,41,31,.45)}
+  .phone:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#0d0d0d;z-index:2}
+  .screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fbf8f4;position:relative;padding-top:34px}
+  .screen iframe{width:394px;height:836px;border:0;transform:scale(.7);transform-origin:0 0}
+  .bubble{position:absolute;right:-8px;bottom:70px;background:#fff;border-radius:18px 18px 4px 18px;padding:12px 14px;font-size:13px;box-shadow:0 18px 40px -12px rgba(0,0,0,.3);max-width:230px;z-index:3}
+  .bubble b{display:flex;align-items:center;gap:6px;color:#128c4a;font-size:12px;margin-bottom:4px}
+  .cow-badge{position:absolute;left:-14px;top:60px;width:92px;height:92px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 16px 30px -10px rgba(0,0,0,.4);z-index:3;transform:rotate(-8deg)}
+  section{padding:88px 0}
+  .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:#6f8f2a;font-weight:700;margin-bottom:12px}
+  h2{font-size:clamp(34px,5vw,56px);line-height:1.04;font-weight:500;margin-bottom:16px}
+  h2 em{font-style:italic;font-weight:400}
+  .sub{color:var(--mut);font-size:18px;max-width:620px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px}
+  .step .n{font-family:Fraunces,serif;font-style:italic;font-size:46px;line-height:1;color:#a3c43b}
+  .step h3{font-size:24px;font-weight:600;margin:14px 0 8px}
+  .step p{color:var(--mut)}
+  .dark{background:var(--green);color:#eef3ea;border-radius:40px;margin:0 12px}
+  .dark .sub{color:#a9bdb0}
+  .dark .eyebrow{color:var(--lime)}
+  .order{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .chat{background:#e9e3d7;border-radius:28px;padding:22px;color:#1d1d1d}
+  .chat .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin:-22px -22px 16px;padding:14px 22px;background:#0b5c4a;color:#fff;border-radius:28px 28px 0 0}
+  .chat .hd span{width:34px;height:34px;border-radius:50%;background:#f3d3db;display:grid;place-items:center}
+  .msg{background:#d9fdd3;border-radius:14px 14px 4px 14px;padding:12px 14px;white-space:pre-line;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.08);margin-left:28px}
+  .msg small{display:block;text-align:right;color:#6b7b71;font-size:11px;margin-top:4px}
+  .list{list-style:none;margin-top:26px}
+  .list li{padding:12px 0 12px 36px;position:relative;border-top:1px solid rgba(255,255,255,.1)}
+  .list li:before{content:"";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%2312291f' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+  .exs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .ex{border-radius:26px;overflow:hidden;text-decoration:none;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .ex:hover{transform:translateY(-4px);box-shadow:0 24px 40px -20px rgba(18,41,31,.35)}
+  .ex .art{height:250px;position:relative;display:flex;align-items:flex-end;padding:20px;color:#fff;overflow:hidden}
+  .ex .art:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:16px 16px}
+  .ex .art .emo{position:absolute;right:-10px;top:-6px;font-size:120px;transform:rotate(12deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))}
+  .ex .art h3{position:relative;font-style:italic;font-weight:400;font-size:34px;line-height:1}
+  .ex .meta{padding:18px 20px}
+  .ex .meta b{display:block}
+  .ex .meta span{color:var(--mut);font-size:14px}
+  .ex .meta em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:14px;color:#4f7a12}
+  .fict{font-size:13px;color:var(--mut);margin-top:16px}
+  .prices{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:44px}
+  .price{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:34px}
+  .price.main{background:var(--green);color:#eef3ea;border:0}
+  .price .lbl{font-size:14px;text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+  .price .val{font-family:Fraunces,serif;font-size:clamp(44px,6vw,64px);line-height:1.05;margin:10px 0 4px}
+  .price .val small{font-family:"DM Sans",sans-serif;font-size:18px;opacity:.75}
+  .price.main .val{color:var(--lime)}
+  .price ul{list-style:none;margin:20px 0 26px}
+  .price li{padding:7px 0 7px 28px;position:relative}
+  .price li:before{content:"✓";position:absolute;left:0;font-weight:700;color:#6fbf2a}
+  .price.main li:before{color:var(--lime)}
+  .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+  details{border-top:1px solid var(--line);padding:20px 0}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-family:Fraunces,serif;font-size:26px;line-height:1;transition:transform .2s}
+  details[open] summary:after{transform:rotate(45deg)}
+  details p{color:var(--mut);margin-top:10px;max-width:620px}
+  .final{text-align:center;background:var(--lime);border-radius:40px;margin:0 12px 12px;padding:80px 22px}
+  .final h2{font-size:clamp(44px,7vw,90px)}
+  .final .sub{margin:0 auto 30px;color:#2f4a1a}
+  footer{padding:30px 0 40px;color:var(--mut);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .wa-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:9}
+  @media (max-width:920px){
+    .hero,.order,.faq{grid-template-columns:1fr}
+    .hero{padding-top:40px}
+    .steps,.prices{grid-template-columns:1fr}
+    .exs{grid-template-columns:1fr 1fr}
+    nav a:not(.btn){display:none}
+    section{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .exs{grid-template-columns:1fr}
+    .phone{width:270px;height:550px}
+    .screen iframe{transform:scale(.625)}
+    .bubble{right:-4px;max-width:200px}
+    .cow-badge{left:-4px;width:76px;height:76px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="cow">
+      <ellipse cx="38" cy="70" rx="26" ry="14" fill="#f4f1ea" transform="rotate(-25 38 70)"/>
+      <ellipse cx="162" cy="70" rx="26" ry="14" fill="#f4f1ea" transform="rotate(25 162 70)"/>
+      <path d="M62 40 q-8 -26 6 -30 q4 14 8 24z M138 40 q8 -26 -6 -30 q-4 14 -8 24z" fill="#e8d9a8"/>
+      <rect x="48" y="34" width="104" height="128" rx="50" fill="#f4f1ea"/>
+      <path d="M60 52 q18 -10 30 6 q-6 20 -26 16 q-10 -8 -4 -22z" fill="#1b1b1b"/>
+      <path d="M128 110 q16 -4 18 12 q-8 14 -22 6z" fill="#1b1b1b"/>
+      <rect x="54" y="78" width="40" height="24" rx="10" fill="#c6f432" stroke="#12291f" stroke-width="5"/>
+      <rect x="106" y="78" width="40" height="24" rx="10" fill="#c6f432" stroke="#12291f" stroke-width="5"/>
+      <path d="M94 88 h12" stroke="#12291f" stroke-width="5"/>
+      <ellipse cx="100" cy="138" rx="40" ry="26" fill="#f2a9b8"/>
+      <ellipse cx="86" cy="136" rx="6" ry="8" fill="#a8566a"/>
+      <ellipse cx="114" cy="136" rx="6" ry="8" fill="#a8566a"/>
+    </g>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 200 200" aria-hidden="true"><use href="#cow"/></svg><span>vaca<i>.digital</i></span></a>
+    <nav>
+      <a href="#como">Como funciona</a>
+      <a href="#exemplos">Exemplos</a>
+      <a href="#preco">Preço</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn sm" data-wa="Oi! Quero ver como ficaria o site do meu negócio.">Quero meu site</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="kicker"><b></b>Sites para pequenos negócios</span>
+      <h1>Seu site começa com um <em>oi.</em></h1>
+      <p class="lead">Seu cliente escolhe o serviço, a data e o horário. O pedido chega pronto no seu WhatsApp. A gente cria o seu site sob medida, você vê como fica antes, de graça, e só paga se gostar.</p>
+      <div class="ctas">
+        <a class="btn" data-wa="Oi! Quero ver como ficaria o site do meu negócio.">Quero ver o meu site</a>
+        <a class="btn ghost" href="#exemplos">Testar um exemplo</a>
+      </div>
+      <div class="proof"><span>Feito sob medida</span><span>Pronto em 2 dias úteis</span><span>Sem fidelidade</span></div>
+    </div>
+    <div class="stage">
+      <div class="blob"></div>
+      <div class="cow-badge"><svg width="70" height="70" viewBox="0 0 200 200" aria-hidden="true"><use href="#cow"/></svg></div>
+      <div class="phone"><div class="screen"><iframe src="exemplos/noivas.html" title="Exemplo de site: Lírio Noivas" tabindex="-1"></iframe></div></div>
+      <div class="bubble"><b>● Novo pedido no WhatsApp</b>Maquiagem de noiva + 3 madrinhas · sábado, 14/03 · 16h</div>
+    </div>
+  </div>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Do primeiro oi ao <em>site no ar.</em></h2>
+      <p class="sub">Sem reunião e sem sistema para aprender. Tudo pelo WhatsApp.</p>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>A gente estuda o seu negócio</h3><p>Partimos do seu perfil no Google: serviços, avaliações, horário e endereço. Nada de modelo pronto.</p></div>
+        <div class="step"><div class="n">02</div><h3>Você vê como fica</h3><p>Mandamos uma apresentação do site feito para você. Peça os ajustes que quiser, por mensagem ou áudio.</p></div>
+        <div class="step"><div class="n">03</div><h3>Aprove e publique</h3><p>Gostou? Paga por PIX e o site vai para o ar com o seu domínio, como seunegocio.com.br.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap order">
+      <div>
+        <div class="eyebrow">O que você recebe</div>
+        <h2>Pedido <em>completo,</em> não um "quanto custa?"</h2>
+        <p class="sub">O site faz as perguntas que você faria. Quando o cliente chama, você já sabe o que ele quer, para quando e onde.</p>
+        <ul class="list">
+          <li>Serviços ou produtos com preço, escolhidos pelo próprio cliente</li>
+          <li>Data, horário e os detalhes que o seu negócio precisa</li>
+          <li>Endereço, mapa, horário de atendimento e redes sociais</li>
+          <li>Funciona no celular e aparece no Google</li>
+        </ul>
+      </div>
+      <div class="chat" aria-label="Exemplo de mensagem recebida">
+        <div class="hd"><span>💍</span>Lírio Noivas · WhatsApp</div>
+        <div class="msg">Olá! Vim pelo site do Lírio Noivas.
+
+<b>Serviços:</b>
+• Maquiagem de noiva (R$ 450,00)
+• Penteado de noiva (R$ 350,00)
+• Maquiagem de madrinha (R$ 180,00)
+
+<b>Detalhes:</b>
+Data do casamento: sábado, 14/03
+Horário da cerimônia: 16:00
+Quantas madrinhas? 3
+Onde vai se arrumar? No local da festa
+
+Pode me confirmar se a data está disponível?<small>23:14 ✓✓</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exemplos">
+    <div class="wrap">
+      <div class="eyebrow">Exemplos</div>
+      <h2>Escolha um e <em>faça um pedido.</em></h2>
+      <p class="sub">Cada site pergunta o que aquele tipo de negócio precisa saber.</p>
+      <div class="exs">
+        <a class="ex" href="exemplos/noivas.html" target="_blank"><div class="art" style="background:linear-gradient(150deg,#c98ea0,#7d3f53)"><span class="emo">💄</span><h3>Lírio Noivas</h3></div><div class="meta"><b>Maquiagem e penteado</b><span>Data do casamento, madrinhas e local</span><br><em>Testar →</em></div></a>
+        <a class="ex" href="exemplos/oficina.html" target="_blank"><div class="art" style="background:linear-gradient(150deg,#f0a24b,#9c430c)"><span class="emo">🔧</span><h3>Oficina Pistão</h3></div><div class="meta"><b>Mecânica</b><span>Carro, quilometragem e problema</span><br><em>Testar →</em></div></a>
+        <a class="ex" href="exemplos/pet.html" target="_blank"><div class="art" style="background:linear-gradient(150deg,#59b6e0,#135f86)"><span class="emo">🐶</span><h3>Pet Bolinha</h3></div><div class="meta"><b>Banho e tosa</b><span>Porte, raça e leva e traz</span><br><em>Testar →</em></div></a>
+        <a class="ex" href="exemplos/burger.html" target="_blank"><div class="art" style="background:linear-gradient(150deg,#e5603a,#8a1912)"><span class="emo">🍔</span><h3>Burger do Píer</h3></div><div class="meta"><b>Hamburgueria</b><span>Cardápio, entrega e pagamento</span><br><em>Testar →</em></div></a>
+      </div>
+      <p class="fict">Negócios fictícios, criados só para demonstração.</p>
+    </div>
+  </section>
+
+  <section id="preco" style="padding-top:20px">
+    <div class="wrap">
+      <div class="eyebrow">Preço</div>
+      <h2>Simples, <em>sem surpresa.</em></h2>
+      <p class="sub">Você só paga depois de ver e aprovar o seu site.</p>
+      <div class="prices">
+        <div class="price main">
+          <div class="lbl">Criação do site</div>
+          <div class="val">R$ 500 <small>pagamento único</small></div>
+          <ul>
+            <li>Site completo, rápido no celular</li>
+            <li>Serviços ou produtos com preço</li>
+            <li>Pedido com data, horário e detalhes direto no WhatsApp</li>
+            <li>Mapa, horário e redes sociais</li>
+            <li>2 rodadas de ajustes antes de publicar</li>
+          </ul>
+          <a class="btn lime" data-wa="Oi! Quero ver como ficaria o site do meu negócio.">Quero a minha apresentação grátis</a>
+        </div>
+        <div class="price">
+          <div class="lbl">Manutenção</div>
+          <div class="val">R$ 50 <small>por mês</small></div>
+          <ul>
+            <li>Hospedagem e site sempre no ar</li>
+            <li>Troca de preços, fotos e serviços quando precisar</li>
+            <li>Suporte pelo WhatsApp</li>
+            <li>Cancele quando quiser</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" style="padding-top:20px">
+    <div class="wrap faq">
+      <div>
+        <div class="eyebrow">Dúvidas</div>
+        <h2>Perguntas <em>frequentes.</em></h2>
+      </div>
+      <div>
+        <details><summary>Preciso pagar para ver como fica?</summary><p>Não. A apresentação é grátis e sem compromisso. Você só paga se quiser publicar.</p></details>
+        <details><summary>Já tenho Instagram. Por que um site?</summary><p>O Instagram mostra seu trabalho para quem já te segue. O site aparece para quem pesquisa no Google e não te conhece, e já manda o pedido organizado para o seu WhatsApp.</p></details>
+        <details><summary>Como eu pago?</summary><p>Por PIX. Depois do pagamento configuramos o seu domínio e publicamos o site.</p></details>
+        <details><summary>O domínio está incluso?</summary><p>O registro do .com.br custa cerca de R$ 40 por ano no Registro.br e fica no nome do seu negócio. A configuração é por nossa conta.</p></details>
+        <details><summary>Quanto tempo leva?</summary><p>Depois que você aprova o site e faz o pagamento, ele entra no ar em até 2 dias úteis.</p></details>
+        <details><summary>E se eu quiser mudar algo depois?</summary><p>Com a manutenção mensal, é só mandar mensagem com o que mudar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true"><use href="#cow"/></svg>
+    <h2>Que tal um <em>oi?</em></h2>
+    <p class="sub">Mande um oi e receba uma apresentação de como ficaria o site do seu negócio.</p>
+    <div class="ctas" style="justify-content:center">
+      <a class="btn" data-wa="Oi! Quero ver como ficaria o site do meu negócio.">Quero ver o meu site</a>
+      <a class="btn ghost" href="#exemplos">Ver exemplos</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano"></span> vaca.digital</span>
+    <span id="cnpj"></span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Oi! Vim pelo site da vaca.digital." aria-label="Chamar no WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.9-.9-2.8-2.4-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  // ==== CONFIGURAÇÃO: troque aqui ====
+  const VACA = {
+    whatsapp: "5513900000000", // número da vaca.digital: 55 + DDD + número, só dígitos (PREENCHER)
+    cnpj: ""                    // opcional, aparece no rodapé
+  };
+  // ===================================
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.href = "https://wa.me/" + VACA.whatsapp + "?text=" + encodeURIComponent(a.dataset.wa);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+  if (VACA.cnpj) document.getElementById("cnpj").textContent = "CNPJ " + VACA.cnpj;
+
+</script>
+</body>
+</html>
