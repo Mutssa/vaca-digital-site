@@ -87,6 +87,9 @@
   .price .val{font-family:Fraunces,serif;font-size:clamp(44px,6vw,64px);line-height:1.05;margin:10px 0 4px}
   .price .val small{font-family:"DM Sans",sans-serif;font-size:18px;opacity:.75}
   .price.main .val{color:var(--lime)}
+  .price .was{font-size:17px;text-decoration:line-through;opacity:.6;margin-top:10px}
+  .price .was+.val{margin-top:0}
+  .launch{display:inline-block;background:var(--lime);color:var(--green);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px;margin-top:12px}
   .price ul{list-style:none;margin:20px 0 26px}
   .price li{padding:7px 0 7px 28px;position:relative}
   .price li:before{content:"✓";position:absolute;left:0;font-weight:700;color:#6fbf2a}
@@ -240,11 +243,13 @@ Pode me confirmar se a data está disponível?<small>23:14 ✓✓</small></div>
     <div class="wrap">
       <div class="eyebrow">Preço</div>
       <h2>Simples, <em>sem surpresa.</em></h2>
-      <p class="sub">Você só paga depois de ver e aprovar o seu site.</p>
+      <p class="sub">Você só paga depois de ver e aprovar o seu site. No lançamento, os 10 primeiros clientes pagam o valor especial em troca de um depoimento e da permissão para mostrarmos o site no nosso portfólio.</p>
       <div class="prices">
         <div class="price main">
           <div class="lbl">Criação do site</div>
-          <div class="val">R$ 500 <small>pagamento único</small></div>
+          <div class="launch">Lançamento · só para os 10 primeiros clientes</div>
+          <div class="was">de R$ 497</div>
+          <div class="val">R$ 197 <small>pagamento único</small></div>
           <ul>
             <li>Site completo, rápido no celular</li>
             <li>Serviços ou produtos com preço</li>
@@ -256,10 +261,11 @@ Pode me confirmar se a data está disponível?<small>23:14 ✓✓</small></div>
         </div>
         <div class="price">
           <div class="lbl">Manutenção</div>
-          <div class="val">R$ 50 <small>por mês</small></div>
+          <div class="was">de R$ 47</div>
+          <div class="val">R$ 37 <small>por mês</small></div>
           <ul>
             <li>Hospedagem e site sempre no ar</li>
-            <li>Troca de preços, fotos e serviços quando precisar</li>
+            <li>Até 2 alterações simples por mês (preços, fotos, serviços, horário)</li>
             <li>Suporte pelo WhatsApp</li>
             <li>Cancele quando quiser</li>
           </ul>
